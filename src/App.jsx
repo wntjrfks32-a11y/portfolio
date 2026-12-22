@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import './App.css'
+import heroObjectImage from './assets/hero-object.png'
+import giftFinderImage from './assets/gift-finder.png'
 
 const skills = [
   { name: 'HTML', description: '시맨틱 구조와 접근성을 고려한 마크업', level: 90 },
@@ -14,12 +16,14 @@ const skills = [
 
 const projects = [
   {
-    title: 'React Portfolio',
-    description: '개인 브랜딩과 작업물을 효과적으로 소개하는 포트폴리오 웹사이트입니다.',
+    title: 'GIFT FINDER',
+    description:
+      '선물 받을 사람과 상황, 예산 등을 고려해 어울리는 선물을 추천하는 웹사이트입니다. 사용자가 원하는 조건을 선택하면 상황에 맞는 선물 정보를 확인할 수 있도록 제작했습니다.',
     image: 'project-image-portfolio',
+    imageSource: giftFinderImage,
     skills: ['React', 'CSS', 'Vite'],
-    demo: null,
-    github: null,
+    demo: 'https://wntjrfks32-a11y.github.io/GIFT-FINDER/',
+    github: 'https://github.com/wntjrfks32-a11y/GIFT-FINDER.git',
   },
   {
     title: 'Shopping Web App',
@@ -83,8 +87,8 @@ function App() {
       <header className="site-header" id="header">
         <div className="container header-content">
           <a className="site-logo" href="#hero">
-            <span className="logo-mark" aria-hidden="true">J</span>
-            <span className="logo-text">JIAE PORTFOLIO</span>
+            <span className="logo-mark" aria-hidden="true">S</span>
+            <span className="logo-text">SEOKRAN PORTFOLIO</span>
           </a>
           <button
             className="menu-toggle"
@@ -111,19 +115,18 @@ function App() {
           </nav>
         </div>
       </header>
-
       <main className="site-main">
         <section className="portfolio-section hero-section" id="hero">
           <div className="hero-content">
             <div className="hero-copy">
-              <p className="hero-eyebrow">Frontend Developer</p>
-              <h1 className="hero-title">
-                안녕하세요. 사용자 경험을 생각하며 구현하는 Frontend Developer
-                주석란입니다.
-              </h1>
+              <p className="hero-eyebrow">CREATIVE PORTFOLIO</p>
+            <h1 className="hero-title">
+                    디자인과 기술로<br />
+                   새로운 경험을 만듭니다.
+                  </h1>
               <p className="hero-description">
-                React와 JavaScript를 활용하여 사용하기 편리하고 직관적인 웹 서비스를
-                만드는 것을 좋아합니다.
+                아이디어를 구체적인 디자인과 웹사이트로 구현하며,
+                새로운 가능성을 만들어가는 주석란입니다.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">
@@ -134,18 +137,13 @@ function App() {
                 </a>
               </div>
             </div>
-
-            <div className="profile-image-area" aria-label="프로필 이미지 영역">
-              <svg
-                className="profile-icon"
-                viewBox="0 0 24 24"
-                role="img"
-                aria-label="사람 프로필 아이콘"
-              >
-                <circle cx="12" cy="8" r="4" />
-                <path d="M4 21c0-4.42 3.58-8 8-8s8 3.58 8 8" />
-              </svg>
-            </div>
+            <div className="hero-visual">
+             <img
+             className="hero-object-image"
+            src={heroObjectImage}
+             alt="크리에이티브 포트폴리오 3D 오브젝트"
+             />
+             </div>
           </div>
         </section>
 
@@ -220,7 +218,11 @@ function App() {
                   role="img"
                   aria-label={`${project.title} 프로젝트 이미지`}
                 >
-                  <span>{project.title}</span>
+                  {project.imageSource ? (
+                    <img src={project.imageSource} alt="" />
+                  ) : (
+                    <span>{project.title}</span>
+                  )}
                 </div>
                 <div className="project-card-content">
                   <h3 className="project-title">{project.title}</h3>

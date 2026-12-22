@@ -8,7 +8,7 @@
   --color-border: #e2e8f0;
   --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
   --radius-card: 16px;
-  --content-width: 1200px;
+  --content-width: 1260px;
 }
 
 html {
@@ -87,7 +87,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 4.75rem;
+  min-height: 6rem;
 }
 
 .site-logo {
@@ -95,7 +95,7 @@ section {
   align-items: center;
   gap: 0.65rem;
   color: var(--color-text);
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 800;
   letter-spacing: 0.08em;
 }
@@ -106,8 +106,8 @@ section {
 
 .logo-mark {
   display: grid;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 3rem;
+  height: 3rem;
   place-items: center;
   border-radius: 8px;
   background-color: var(--color-primary);
@@ -124,6 +124,10 @@ section {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background-color: #f8fafc;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }
 
 .site-navigation a {
@@ -154,6 +158,10 @@ section {
 }
 
 .site-navigation a:hover::after {
+  transform: scaleX(1);
+}
+
+.site-navigation a:first-child::after {
   transform: scaleX(1);
 }
 
@@ -224,7 +232,7 @@ section {
   grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
   align-items: center;
   width: 100%;
-  gap: 4rem;
+  gap: 2.5rem;
   padding: 4rem 3rem;
 }
 
@@ -317,13 +325,10 @@ section {
 }
 
 .profile-icon {
-  width: 48%;
-  height: 48%;
-  fill: #93c5fd;
-  stroke: var(--color-primary);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .section-title {
@@ -514,6 +519,12 @@ section {
   font-size: 0.9rem;
   font-weight: 800;
   letter-spacing: 0.04em;
+}
+
+.project-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .project-image-portfolio {
@@ -978,5 +989,166 @@ section {
 
   .portfolio-section + .portfolio-section {
     margin-top: 1rem;
+  }
+}
+
+
+.hero-section {
+  display: block;
+  min-height: 720px;
+  padding: 0;
+  overflow: hidden;
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(120deg, #ffffff 35%, #f0f4ff 100%);
+  box-shadow: none;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  position: relative;
+  width: min(100%, 1400px);
+  min-height: 720px;
+  margin: 0 auto;
+  gap: 2rem;
+  padding: 0 0 0 5.5rem;
+  box-sizing: border-box;
+}
+
+.hero-copy {
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-eyebrow {
+  margin-bottom: 1.5rem;
+  color: #315fce;
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+.hero-title {
+  margin: 0;
+  color: #17243d;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.055em;
+  word-break: keep-all;
+}
+
+.hero-description {
+  max-width: 550px;
+  margin-top: 2rem;
+  color: #64748b;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.9;
+  word-break: keep-all;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.hero-actions .button {
+  min-height: 3.5rem;
+  padding: 0.9rem 1.7rem;
+  border-radius: 12px;
+}
+
+/* 오른쪽 유리 오브젝트 이미지 */
+
+.hero-visual {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 0;
+  background: transparent;
+}
+
+.hero-object-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 0;
+  filter: saturate(0.95) contrast(1.03);
+}
+
+/* 태블릿 및 작은 노트북 */
+
+@media (max-width: 1024px) {
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 3rem 2rem;
+  }
+
+  .hero-section,
+  .hero-content,
+  .hero-visual {
+    min-height: 640px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  }
+
+  .hero-object-image {
+    height: 100%;
+  }
+}
+
+/* 모바일 */
+
+@media (max-width: 640px) {
+  .hero-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .hero-section,
+  .hero-content,
+  .hero-visual {
+    min-height: 0;
+  }
+
+  .hero-title {
+    font-size: clamp(2rem, 8vw, 2.8rem);
+  }
+
+  .hero-visual {
+    position: relative;
+    min-height: 360px;
+    border-radius: 0;
+  }
+
+  .hero-object-image {
+    height: 100%;
+    object-position: center;
+    border-radius: 0;
+  }
+
+  .hero-actions {
+    width: 100%;
+  }
+
+  .hero-actions .button {
+    flex: 1;
   }
 }
